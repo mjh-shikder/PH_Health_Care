@@ -12,13 +12,13 @@ const uploadProfileImage = catchAsync(async (req: Request, res: Response, next: 
 
     const userId = req.user?.userId!
     
-  const reslut = await userService.uploadProfileImage(req.file?.buffer, userId)
+  const result = await userService.uploadProfileImage(req.file?.buffer, userId)
 
     sendResponse(res, {
         statusCode: 200,
         success: true,
         message: "Profile image uploaded successfully",
-        data: reslut,
+        data: result,
     });
     
 

@@ -18,7 +18,7 @@ const uploadProfileImage = async (buffer: Buffer, userId: string) => {
   //* cloudinary uploader funciton
   const cloudinaryResult = await new Promise<UploadApiResponse>((resolve, reject) => {
     cloudinary.uploader
-      .upload_stream({ resource_type: "auto" }, 
+      .upload_stream({ resource_type: "image" }, 
         async (error, reslut) => {
         if (error) {
          return reject(error)
