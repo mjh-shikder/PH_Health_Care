@@ -16,8 +16,16 @@ const main = async () => {
 		await prisma.$connect();
 		console.log("Connected to the Database successfully...");
 
-		await redisClient.connect();
-		console.log("Connected to the Redis successfully...");
+		try {
+			await redisClient.connect();
+			console.log("Connected to the Redis successfully...");
+		} catch (error) {
+			if (config.node_env === "production") {
+				throw error;
+			}
+
+			console.warn("Redis is unavailable. Continuing in development mode:", error);
+		}
 		
 		await transporter.verify();
 		console.log("Nodemailer Connected Successfully...");

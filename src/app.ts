@@ -15,6 +15,7 @@ import { email, z } from "zod";
 import { redisClient } from "./app/lib/redis";
 import crypto from "crypto";
 import { UserRoutes } from "./app/module/user/user.route";
+import { getBkashIdToken } from "./app/lib/bkash";
 
 const app: Application = express();
 
@@ -37,6 +38,15 @@ app.use("/api/v1/user", UserRoutes);
 
 app.get("/test", async (req: Request, res: Response, next: NextFunction) => {
 	try {
+
+		// const grantIdTokenResult = await getBkashIdToken()
+		// console.log({
+		// 	statusCode: grantIdTokenResult.statusCode,
+		// 	statusMessage: grantIdTokenResult.statusMessage,
+		// 	token_type: grantIdTokenResult.token_type,
+		// });
+		
+
 		const otp = crypto.randomInt(100000, 1000000);
 
 		// await redisClient.set("forgot-password-otp:patient1@mail.com", "231236", {
